@@ -1,1 +1,1 @@
-window.IMPERIUM_FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzKCurSqitYCfIExWh2hkrb81udIuR855kLDFa90Osmv0UTgAstFT8NgWS5tjf4XA89/exec";
+window.IMPERIUM_FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQjdjWHjYW0pqyZdDNg48lbq2heFmek5iAuAb1PQY5SYeluNt4dthSkFsrzICxikw9Fg/exec";

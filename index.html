@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090806">
-  <title>IMPERIUM | Recrutamento</title>
-  <meta name="description" content="Portal oficial de recrutamento da guilda IMPERIUM.">
+  <title>IMPERIUM | Guild MU Online</title>
+  <meta name="description" content="Portal oficial da guilda IMPERIUM no MU Online. Recrutamento, benefícios noturnos e rankings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#inicio">♛ <span>IMPERIUM</span></a>
+    <a class="brand" href="#inicio"><span class="crown">♛</span> <span>IMPERIUM</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#beneficios">BENEFÍCIOS</a><a href="#rankings">RANKINGS</a><a href="#inscricao">RECRUTAMENTO</a>
+    </nav>
     <a class="discord-link" href="https://discord.gg/5PEFzyQ4G" target="_blank" rel="noopener">ENTRAR NO DISCORD ↗</a>
   </header>
 
@@ -21,72 +24,75 @@
     <section class="hero" id="inicio">
       <div class="hero-shade"></div>
       <div class="hero-content">
-        <p class="eyebrow"><span></span> RECRUTAMENTO ABERTO <span></span></p>
-        <h1>SUA JORNADA<br><em>COMEÇA AQUI.</em></h1>
-        <p class="intro">Uma guilda. Uma identidade. Um só império.</p>
+        <p class="eyebrow"><span></span> GUILDA • MU ONLINE <span></span></p>
+        <h1>FORJADOS NA BATALHA.<br><em>UNIDOS PELO IMPÉRIO.</em></h1>
+        <p class="intro">Honra, união e conquista. Seu lugar na IMPERIUM começa aqui.</p>
         <a class="gold-button" href="#inscricao">SOLICITAR RECRUTAMENTO <b>↓</b></a>
       </div>
       <div class="hero-bottom">HONRA <i>•</i> UNIÃO <i>•</i> CONQUISTA</div>
     </section>
 
-    <section class="application" id="inscricao">
+    <section class="benefits section-wrap" id="beneficios">
+      <div class="section-heading">
+        <p class="eyebrow">PRESENÇA QUE FAZ A DIFERENÇA</p>
+        <h2>A FORÇA DA IMPERIUM <span>CONTINUA À NOITE</span></h2>
+        <p>Quem fortalece a guilda no período noturno pode ter acesso a vantagens exclusivas.</p>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit-card"><span class="benefit-icon">✦</span><h3>SORTEIOS EXCLUSIVOS</h3><p>Membros ativos no período noturno poderão participar dos sorteios promovidos pela administração.</p></article>
+        <article class="benefit-card"><span class="benefit-icon">♜</span><h3>PRIORIDADE EM ITENS</h3><p>Prioridade no recebimento de itens para evoluir e ficar FULL, conforme participação nos eventos e critérios da ADM.</p></article>
+        <article class="benefit-card featured"><span class="benefit-icon">♛</span><h3>SORTEIO SEMANAL EM $</h3><p>Quem participar dos eventos e movimentar a guilda à noite poderá concorrer a um sorteio semanal em dinheiro, realizado pela ADM.</p></article>
+      </div>
+      <p class="benefit-footnote">* As vantagens não são automáticas: a participação e a elegibilidade serão avaliadas pela administração, considerando atividade, presença e envolvimento nos eventos noturnos.</p>
+    </section>
+
+    <section class="rankings section-wrap" id="rankings">
+      <div class="section-heading">
+        <p class="eyebrow">RECONHECIMENTO A QUEM SE DESTACA</p>
+        <h2>HALL DA <span>GLÓRIA</span></h2>
+        <p>Os destaques da IMPERIUM. Rankings atualizados semanalmente pela administração.</p>
+      </div>
+      <div class="ranking-grid" id="ranking-grid" aria-live="polite"></div>
+      <div class="ranking-award"><span>♛</span><div><strong>TOP 1 • TOP 2 • TOP 3</strong><p>Os três primeiros colocados de cada categoria serão premiados pela administração.</p></div></div>
+    </section>
+
+    <section class="application section-wrap" id="inscricao">
       <div class="section-heading">
         <p class="eyebrow">FAÇA PARTE DA HISTÓRIA</p>
         <h2>FORMULÁRIO DE <span>RECRUTAMENTO</span></h2>
-        <p>Preencha seus dados. A administração da IMPERIUM avaliará sua inscrição.</p>
+        <p>Conte à administração quem é você e como pretende fortalecer a IMPERIUM.</p>
       </div>
-
       <form id="recruitment-form">
         <div class="form-grid">
-          <label>Nickname no jogo *
-            <input name="nickname" required maxlength="40" placeholder="Como você é conhecido no jogo">
+          <label>Nickname no jogo *<input name="nickname" required maxlength="40" placeholder="Seu nick no MU Online"></label>
+          <label>Número de celular *<input name="phone" type="tel" required maxlength="25" placeholder="DDD + número"></label>
+          <label>Usuário do Discord *<input name="discord" required maxlength="50" placeholder="Seu usuário no Discord"></label>
+          <label>Nível ou experiência<input name="experience" maxlength="80" placeholder="Nível, resets ou experiência"></label>
+          <label>Classe principal *
+            <select name="mainClass" required><option value="">Selecione sua classe</option><option>BK</option><option>SM</option><option>ELF</option><option>MG</option><option>DL</option></select>
           </label>
-          <label>Número de celular *
-            <input name="phone" type="tel" required maxlength="25" placeholder="DDD + número">
+          <label>Já participou de outra guilda?
+            <select name="previousGuild"><option value="">Selecione uma opção</option><option>Sim</option><option>Não</option></select>
           </label>
-          <label>Usuário do Discord *
-            <input name="discord" required maxlength="50" placeholder="Seu usuário no Discord">
-          </label>
-          <label>Nível ou experiência
-            <input name="experience" maxlength="80" placeholder="Conte um pouco sobre sua experiência">
-          </label>
-          <label class="full">Já participou de outra guilda?
-            <select name="previousGuild">
-              <option value="">Selecione uma opção</option>
-              <option>Sim</option>
-              <option>Não</option>
-            </select>
-          </label>
-          <label class="full">Por que deseja entrar na IMPERIUM?
-            <textarea name="reason" rows="4" maxlength="500" placeholder="Escreva sua resposta..."></textarea>
-          </label>
-          <label class="full">Disponibilidade para jogar
-            <select name="availability">
-              <option value="">Selecione sua disponibilidade</option>
-              <option>Durante a semana</option>
-              <option>Finais de semana</option>
-              <option>Todos os dias</option>
-              <option>Horários variados</option>
-            </select>
-          </label>
+          <fieldset class="choice-field full"><legend>Frequência semanal</legend><p class="field-hint">Em quais dias costuma jogar?</p>
+            <div class="check-grid days"><label><input type="checkbox" name="weekday" value="Segunda">Segunda</label><label><input type="checkbox" name="weekday" value="Terça">Terça</label><label><input type="checkbox" name="weekday" value="Quarta">Quarta</label><label><input type="checkbox" name="weekday" value="Quinta">Quinta</label><label><input type="checkbox" name="weekday" value="Sexta">Sexta</label><label><input type="checkbox" name="weekday" value="Sábado">Sábado</label><label><input type="checkbox" name="weekday" value="Domingo">Domingo</label></div>
+          </fieldset>
+          <fieldset class="choice-field full"><legend>Período em que costuma jogar *</legend>
+            <div class="check-grid periods"><label><input type="checkbox" name="period" value="Manhã">☀ Manhã</label><label><input type="checkbox" name="period" value="Tarde">◷ Tarde</label><label><input type="checkbox" name="period" value="Noite">☾ Noite</label></div>
+          </fieldset>
         </div>
-        <p class="privacy-note">Use apenas informações que você se sinta confortável em compartilhar. O número de celular será enviado à administração para contato sobre a inscrição.</p>
+        <p class="privacy-note">As informações serão encaminhadas à administração para avaliação da inscrição. Selecione ao menos um período de atividade.</p>
         <button class="gold-button submit-button" type="submit">ENVIAR INSCRIÇÃO <b>→</b></button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
 
     <section class="join-panel">
-      <div>
-        <p class="eyebrow">NOSSO PONTO DE ENCONTRO</p>
-        <h2>A IMPERIUM TE<br><span>ESPERA.</span></h2>
-        <p>Entre no nosso servidor para conhecer a comunidade e acompanhar as novidades.</p>
-      </div>
+      <div><p class="eyebrow">NOSSO PONTO DE ENCONTRO</p><h2>A IMPERIUM TE<br><span>ESPERA.</span></h2><p>Entre no nosso servidor para conhecer a comunidade, participar dos eventos e acompanhar as novidades.</p></div>
       <a class="outline-button" href="https://discord.gg/5PEFzyQ4G" target="_blank" rel="noopener">ACESSAR SERVIDOR DISCORD ↗</a>
     </section>
   </main>
-
-  <footer>© <span id="year"></span> IMPERIUM — TODOS OS DIREITOS RESERVADOS</footer>
+  <footer>© <span id="year"></span> IMPERIUM — MU ONLINE — TODOS OS DIREITOS RESERVADOS</footer>
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>

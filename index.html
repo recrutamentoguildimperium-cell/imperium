@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090806">
+  <title>IMPERIUM | Recrutamento</title>
+  <meta name="description" content="Portal oficial de recrutamento da guilda IMPERIUM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">♛ <span>IMPERIUM</span></a>
+    <a class="discord-link" href="https://discord.gg/5PEFzyQ4G" target="_blank" rel="noopener">ENTRAR NO DISCORD ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> RECRUTAMENTO ABERTO <span></span></p>
+        <h1>SUA JORNADA<br><em>COMEÇA AQUI.</em></h1>
+        <p class="intro">Uma guilda. Uma identidade. Um só império.</p>
+        <a class="gold-button" href="#inscricao">SOLICITAR RECRUTAMENTO <b>↓</b></a>
+      </div>
+      <div class="hero-bottom">HONRA <i>•</i> UNIÃO <i>•</i> CONQUISTA</div>
+    </section>
+
+    <section class="application" id="inscricao">
+      <div class="section-heading">
+        <p class="eyebrow">FAÇA PARTE DA HISTÓRIA</p>
+        <h2>FORMULÁRIO DE <span>RECRUTAMENTO</span></h2>
+        <p>Preencha seus dados. A administração da IMPERIUM avaliará sua inscrição.</p>
+      </div>
+
+      <form id="recruitment-form">
+        <div class="form-grid">
+          <label>Nickname no jogo *
+            <input name="nickname" required maxlength="40" placeholder="Como você é conhecido no jogo">
+          </label>
+          <label>Número de celular *
+            <input name="phone" type="tel" required maxlength="25" placeholder="DDD + número">
+          </label>
+          <label>Usuário do Discord *
+            <input name="discord" required maxlength="50" placeholder="Seu usuário no Discord">
+          </label>
+          <label>Nível ou experiência
+            <input name="experience" maxlength="80" placeholder="Conte um pouco sobre sua experiência">
+          </label>
+          <label class="full">Já participou de outra guilda?
+            <select name="previousGuild">
+              <option value="">Selecione uma opção</option>
+              <option>Sim</option>
+              <option>Não</option>
+            </select>
+          </label>
+          <label class="full">Por que deseja entrar na IMPERIUM?
+            <textarea name="reason" rows="4" maxlength="500" placeholder="Escreva sua resposta..."></textarea>
+          </label>
+          <label class="full">Disponibilidade para jogar
+            <select name="availability">
+              <option value="">Selecione sua disponibilidade</option>
+              <option>Durante a semana</option>
+              <option>Finais de semana</option>
+              <option>Todos os dias</option>
+              <option>Horários variados</option>
+            </select>
+          </label>
+        </div>
+        <p class="privacy-note">Use apenas informações que você se sinta confortável em compartilhar. O número de celular será enviado à administração para contato sobre a inscrição.</p>
+        <button class="gold-button submit-button" type="submit">ENVIAR INSCRIÇÃO <b>→</b></button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="join-panel">
+      <div>
+        <p class="eyebrow">NOSSO PONTO DE ENCONTRO</p>
+        <h2>A IMPERIUM TE<br><span>ESPERA.</span></h2>
+        <p>Entre no nosso servidor para conhecer a comunidade e acompanhar as novidades.</p>
+      </div>
+      <a class="outline-button" href="https://discord.gg/5PEFzyQ4G" target="_blank" rel="noopener">ACESSAR SERVIDOR DISCORD ↗</a>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> IMPERIUM — TODOS OS DIREITOS RESERVADOS</footer>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

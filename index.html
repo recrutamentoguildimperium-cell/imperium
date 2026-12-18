@@ -67,7 +67,14 @@
           <label>Nickname no jogo *<input name="nickname" required maxlength="40" placeholder="Seu nick no MU Online"></label>
           <label>Número de celular *<input name="phone" type="tel" required maxlength="25" placeholder="DDD + número"></label>
           <label>Usuário do Discord *<input name="discord" required maxlength="50" placeholder="Seu usuário no Discord"></label>
-          <label>Nível ou experiência<input name="experience" maxlength="80" placeholder="Nível, resets ou experiência"></label>
+          <label>Experiência *
+            <select name="experience" required>
+              <option value="">Selecione sua experiência</option>
+              <option value="Novato">Novato</option>
+              <option value="Experiente">Experiente</option>
+              <option value="Pro">Pro</option>
+            </select>
+          </label>
           <label>Classe principal *
             <select name="mainClass" required><option value="">Selecione sua classe</option><option>BK</option><option>SM</option><option>ELF</option><option>MG</option><option>DL</option></select>
           </label>

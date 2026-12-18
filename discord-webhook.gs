@@ -3,7 +3,7 @@
   IMPORTANTE: gere um NOVO webhook no Discord e cole a URL abaixo.
   Depois publique uma nova versão deste Apps Script como Aplicativo da Web.
 */
-const DISCORD_WEBHOOK_URL = "COLE_AQUI_A_NOVA_URL_DO_WEBHOOK";
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1583261339764138065/Em_tZV1YD9W346ae6Lx8lB1j92YAl0GIIxhkkR5F1vilvhwpnxK3uOglS38iqtmmn2Ll";
 
 function doPost(e) {
   const p = e.parameter || {};

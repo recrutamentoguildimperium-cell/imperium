@@ -44,7 +44,10 @@ form.addEventListener("submit", async (event) => {
   if (!endpoint) { status.textContent = "O formulário ainda precisa ser conectado pela administração. Entre no Discord pelo botão acima."; return; }
 
   const submit = form.querySelector('button[type="submit"]');
-  submit.disabled = true; submit.textContent = "ENVIANDO..."; status.textContent = "";
+  submit.disabled = true;
+  submit.textContent = "ENVIANDO...";
+  status.textContent = "";
+
   try {
     const data = new URLSearchParams();
     new FormData(form).forEach((value, key) => {
@@ -52,12 +55,23 @@ form.addEventListener("submit", async (event) => {
     });
     data.set("weekdays", weekdays.length ? weekdays.join(", ") : "Não informado");
     data.set("periods", periods.join(", "));
-    await fetch(endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"}, body:data.toString()});
-    status.textContent = "Inscrição enviada! Entre também no Discord da IMPERIUM para acompanhar o recrutamento.";
+
+    // Apps Script não oferece CORS confiável para leitura da resposta no navegador.
+    // O POST simples evita preflight; a confirmação definitiva deve ser conferida
+    // no e-mail e no histórico de execuções do Apps Script.
+    await fetch(endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: data.toString()
+    });
+    status.textContent = "Solicitação transmitida. O navegador não consegue confirmar o processamento; aguarde a confirmação da administração antes de enviar novamente.";
     form.reset();
   } catch (error) {
-    status.textContent = "Não foi possível enviar agora. Tente novamente ou fale com a administração no Discord.";
+    console.error("Falha ao transmitir inscrição:", error);
+    status.textContent = "Não foi possível transmitir a inscrição. Tente novamente ou fale com a administração no Discord.";
   } finally {
-    submit.disabled = false; submit.innerHTML = 'ENVIAR INSCRIÇÃO <b>→</b>';
+    submit.disabled = false;
+    submit.innerHTML = 'ENVIAR INSCRIÇÃO <b>→</b>';
   }
 });

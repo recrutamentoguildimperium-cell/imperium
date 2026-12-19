@@ -1,0 +1,11 @@
+IMPERIUM — NOVO VISUAL DO SITE
+
+1. Extraia este ZIP.
+2. Envie os arquivos index.html, style.css, script.js e config.js para a raiz do repositório GitHub (substituindo os arquivos antigos).
+3. NÃO apague o arquivo imperium-banner.png que já existe no repositório. O novo visual o utiliza como arte de fundo.
+4. Aguarde o GitHub Pages atualizar.
+
+O endpoint do Google Apps Script foi mantido no config.js para preservar o envio atual das candidaturas.
+O convite do Discord foi atualizado para: https://discord.gg/ADbmJqp9XZ
+
+Campos mantidos/ampliados no formulário: nickname, phone, discord, experience (Novato/Experiente/Pro), mainClass, previousGuild, weekdays, periods, availability e reason.

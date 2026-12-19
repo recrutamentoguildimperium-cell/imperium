@@ -68,3 +68,185 @@ form,.join-panel { transform-style:preserve-3d; box-shadow:0 0 0 4px #0b0803,0 0
 @media (hover:hover) and (pointer:fine) { .feature-card:hover,.benefit-item:hover,.ranking-card:hover { z-index:3; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } .reveal-on-scroll { opacity:1; transform:none; } }
 @media (max-width:620px) { .tilt-card:hover { transform:none; } .hero-inner { animation:none; } }
+
+
+/* ===== IMPERIUM LIVING REALM — laterais, brasões e atmosfera animada ===== */
+:root {
+  --imperium-banner: url("https://raw.githubusercontent.com/recrutamentoguildimperium-cell/imperium/main/imperium-banner.png");
+}
+body {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(120,76,16,.22), transparent 42%),
+    linear-gradient(180deg,#090601 0%,#100a02 42%,#080603 100%);
+}
+main, footer, .topbar {
+  position: relative;
+  z-index: 2;
+}
+/* Artwork lateral reaproveita a arte oficial já usada no banner da guild. */
+.imperial-side-art {
+  position: fixed;
+  z-index: 0;
+  top: 76px;
+  bottom: 0;
+  width: clamp(130px, 20vw, 330px);
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    linear-gradient(90deg, rgba(8,6,3,.08), rgba(8,6,3,.82)),
+    var(--imperium-banner);
+  background-repeat: no-repeat;
+  background-size: auto 100%, auto 100%;
+  filter: saturate(1.2) contrast(1.12);
+  transform: translateZ(0);
+  animation: guardian-breathe 12s ease-in-out infinite alternate;
+}
+.imperial-side-left {
+  left: 0;
+  background-position: left center, left center;
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.8) 42%, transparent 100%);
+}
+.imperial-side-right {
+  right: 0;
+  background-position: right center, right center;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(270deg, #000 0%, rgba(0,0,0,.8) 42%, transparent 100%);
+}
+@keyframes guardian-breathe {
+  from { background-position: left center, left center; filter: saturate(1.05) brightness(.72); }
+  to { filter: saturate(1.45) brightness(1.12); }
+}
+/* Molduras verticais e brasões laterais, sem cobrir os textos. */
+.imperial-side-art::before {
+  content: "♛";
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,211,105,.52);
+  font: 46px Cinzel,serif;
+  text-shadow: 0 0 24px rgba(244,190,67,.65), 0 0 55px rgba(198,127,22,.35);
+  animation: side-sigil 5s ease-in-out infinite;
+}
+.imperial-side-art::after {
+  content: "";
+  position: absolute;
+  inset: 7% 12%;
+  border-left: 1px solid rgba(220,170,67,.28);
+  border-right: 1px solid rgba(220,170,67,.18);
+  background: linear-gradient(180deg,transparent,rgba(238,187,74,.08) 35%,transparent 70%);
+  box-shadow: inset 0 0 38px rgba(191,127,30,.08);
+}
+@keyframes side-sigil {
+  0%,100% { opacity:.55; transform:translateX(-50%) translateY(0) rotateY(-12deg); }
+  50% { opacity:1; transform:translateX(-50%) translateY(-12px) rotateY(12deg); }
+}
+/* Fundo do portal com partículas de brasa em movimento. */
+.ember-field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .78;
+}
+.ember {
+  position: absolute;
+  bottom: -24px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff0ad 0%, #f4bb4b 35%, rgba(220,126,20,.12) 72%, transparent 100%);
+  box-shadow: 0 0 8px rgba(255,190,72,.8), 0 0 22px rgba(224,126,24,.35);
+  opacity: 0;
+  animation: ember-rise var(--t) linear var(--d) infinite;
+}
+@keyframes ember-rise {
+  0% { transform:translate3d(0,0,0) scale(.55); opacity:0; }
+  12% { opacity:var(--o); }
+  70% { opacity:calc(var(--o) * .7); }
+  100% { transform:translate3d(var(--drift),-110vh,0) scale(1.35); opacity:0; }
+}
+/* O banner ganha movimento cinematográfico lento, como uma câmera dentro do mundo. */
+.hero {
+  background: none;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -3%;
+  z-index: -2;
+  background: var(--imperium-banner) center 44% / cover no-repeat;
+  transform: scale(1.035);
+  animation: hero-world-drift 26s ease-in-out infinite alternate;
+  will-change: transform, filter;
+}
+@keyframes hero-world-drift {
+  0% { transform:scale(1.035) translate3d(-.4%,0,0); filter:brightness(.9) saturate(1.05); }
+  100% { transform:scale(1.12) translate3d(.5%,-.5%,0); filter:brightness(1.08) saturate(1.2); }
+}
+.hero-overlay {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(10,6,1,.08), rgba(5,3,1,.48) 72%),
+    linear-gradient(90deg,rgba(0,0,0,.72),rgba(12,8,2,.2) 50%,rgba(0,0,0,.72)),
+    linear-gradient(0deg,#080603 0%,transparent 26%,rgba(0,0,0,.08) 70%,#08060366);
+}
+/* Reflexos que percorrem as molduras e painéis. */
+.feature-card, .benefit-item, .ranking-card, form, .join-panel {
+  overflow: hidden;
+}
+.feature-card::marker, .benefit-item::marker, .ranking-card::marker { content:""; }
+.feature-card::before, .benefit-item::before, .ranking-card::before {
+  text-shadow: 0 0 13px rgba(255,215,125,.9);
+}
+.feature-card::after, .benefit-item::after, .ranking-card::after {
+  pointer-events:none;
+}
+.feature-card .gold-rule, .benefit-item, .ranking-card {
+  background-image:
+    linear-gradient(135deg, rgba(255,218,128,.045), transparent 34%, rgba(255,187,53,.035) 72%, transparent),
+    linear-gradient(145deg,rgba(28,20,7,.97),rgba(5,4,2,.98));
+}
+.feature-card:hover, .benefit-item:hover, .ranking-card:hover {
+  box-shadow: 0 0 0 3px #0c0803, 0 0 0 4px #d2a34b, 0 22px 60px rgba(0,0,0,.78), 0 0 35px rgba(238,185,70,.2);
+}
+/* Faixas laterais e luz ambiente acompanham a rolagem sem distrair. */
+.ambient {
+  opacity: .2;
+  filter: blur(115px);
+}
+.ambient-one { animation: ambient-float 17s ease-in-out infinite alternate, ambient-pulse 8s ease-in-out infinite; }
+.ambient-two { animation: ambient-float 21s ease-in-out infinite alternate-reverse, ambient-pulse 11s ease-in-out infinite reverse; }
+@keyframes ambient-pulse {
+  0%,100% { opacity:.11; }
+  50% { opacity:.26; }
+}
+/* Movimento 3D mais presente no hero e nos elementos interativos. */
+.hero-inner {
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out;
+}
+.hero-inner > * { transform:translateZ(12px); }
+.side-mark {
+  text-shadow:0 0 16px rgba(236,184,73,.55);
+}
+.discord-top {
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.discord-top:hover {
+  transform:translateY(-3px);
+  box-shadow:0 0 25px rgba(241,190,78,.35), inset 0 0 15px rgba(255,225,150,.12);
+}
+@media (max-width: 900px) {
+  .imperial-side-art { width:clamp(90px,15vw,150px); opacity:.16; }
+}
+@media (max-width: 620px) {
+  .imperial-side-art { width:74px; opacity:.1; }
+  .hero::before { animation-duration:36s; }
+  .ember-field { opacity:.48; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imperial-side-art, .hero::before, .ember, .ambient-one, .ambient-two, .crest b { animation:none !important; }
+}

@@ -59,3 +59,38 @@ form.addEventListener("submit", async (event) => {
     targets.forEach((el) => observer.observe(el));
   } else { targets.forEach((el) => el.classList.add("is-visible")); }
 })();
+
+
+// IMPERIUM: brasas animadas e parallax cinematográfico no banner.
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const field = document.querySelector(".ember-field");
+  if (field && !reduced) {
+    const count = window.innerWidth < 620 ? 18 : 38;
+    for (let i = 0; i < count; i++) {
+      const ember = document.createElement("i");
+      ember.className = "ember";
+      ember.style.setProperty("--x", `${(i * 37.7) % 100}%`);
+      ember.style.setProperty("--s", `${2 + (i % 4)}px`);
+      ember.style.setProperty("--t", `${12 + (i % 13)}s`);
+      ember.style.setProperty("--d", `${-((i * 1.73) % 24)}s`);
+      ember.style.setProperty("--o", `${0.25 + (i % 5) * 0.12}`);
+      ember.style.setProperty("--drift", `${((i % 2) ? 1 : -1) * (25 + (i % 7) * 12)}px`);
+      field.appendChild(ember);
+    }
+  }
+
+  const hero = document.querySelector(".hero");
+  const heroInner = document.querySelector(".hero-inner");
+  if (hero && heroInner && !reduced && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    hero.addEventListener("pointermove", (event) => {
+      const rect = hero.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      heroInner.style.transform = `perspective(1100px) rotateY(${px * 2.8}deg) rotateX(${-py * 2.2}deg)`;
+    });
+    hero.addEventListener("pointerleave", () => {
+      heroInner.style.transform = "";
+    });
+  }
+})();

@@ -250,3 +250,8 @@ main, footer, .topbar {
 @media (prefers-reduced-motion: reduce) {
   .imperial-side-art, .hero::before, .ember, .ambient-one, .ambient-two, .crest b { animation:none !important; }
 }
+
+/* Períodos: permite selecionar mais de um horário sem alterar o tema. */
+.periods-field{min-width:0}
+.periods-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.periods-options{grid-template-columns:repeat(2,minmax(0,1fr))}}

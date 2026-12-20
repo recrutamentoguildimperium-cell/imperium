@@ -19,6 +19,9 @@ form.addEventListener("submit", async (event) => {
     const selectedDays = formData.getAll("availableDays");
     formData.set("availability", selectedDays.length ? selectedDays.join(", ") : "Não informado");
     formData.delete("availableDays");
+    const selectedPeriods = formData.getAll("availablePeriods");
+    formData.set("periods", selectedPeriods.length ? selectedPeriods.join(", ") : "Não informado");
+    formData.delete("availablePeriods");
     const data = new URLSearchParams(formData);
     await fetch(endpoint, {
       method: "POST",

@@ -75,7 +75,16 @@
           <label>Nível ou experiência <em>*</em><select name="experience" required><option value="">Selecione sua experiência</option><option>Novato</option><option>Experiente</option><option>Pro</option></select></label>
           <label>Classe principal <em>*</em><select name="mainClass" required><option value="">Selecione sua classe</option><option>Dark Wizard / Soul Master</option><option>Dark Knight / Blade Knight</option><option>Fairy Elf / Muse Elf</option><option>Magic Gladiator</option><option>Dark Lord</option><option>Summoner</option><option>Rage Fighter</option><option>Outra</option></select></label>
           <label>Já participou de outra guilda?<select name="previousGuild"><option value="">Selecione uma opção</option><option>Sim</option><option>Não</option></select></label>
-          <label>Período em que costuma jogar<select name="periods"><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Madrugada</option><option>Horários variados</option></select></label>
+          <fieldset class="days-field periods-field">
+            <legend>Período em que costuma jogar</legend>
+            <div class="days-options periods-options">
+              <label><input type="checkbox" name="availablePeriods" value="Manhã"> Manhã</label>
+              <label><input type="checkbox" name="availablePeriods" value="Tarde"> Tarde</label>
+              <label><input type="checkbox" name="availablePeriods" value="Noite"> Noite</label>
+              <label><input type="checkbox" name="availablePeriods" value="Madrugada"> Madrugada</label>
+              <label><input type="checkbox" name="availablePeriods" value="Horários variados"> Horários variados</label>
+            </div>
+          </fieldset>
           <fieldset class="days-field full">
             <legend>Dias disponíveis para jogar</legend>
             <div class="days-options">

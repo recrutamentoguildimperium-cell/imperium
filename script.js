@@ -15,7 +15,11 @@ form.addEventListener("submit", async (event) => {
   submit.innerHTML = "ENVIANDO CANDIDATURA...";
   status.textContent = "";
   try {
-    const data = new URLSearchParams(new FormData(form));
+    const formData = new FormData(form);
+    const selectedDays = formData.getAll("availableDays");
+    formData.set("availability", selectedDays.length ? selectedDays.join(", ") : "Não informado");
+    formData.delete("availableDays");
+    const data = new URLSearchParams(formData);
     await fetch(endpoint, {
       method: "POST",
       mode: "no-cors",

@@ -75,9 +75,20 @@
           <label>Nível ou experiência <em>*</em><select name="experience" required><option value="">Selecione sua experiência</option><option>Novato</option><option>Experiente</option><option>Pro</option></select></label>
           <label>Classe principal <em>*</em><select name="mainClass" required><option value="">Selecione sua classe</option><option>Dark Wizard / Soul Master</option><option>Dark Knight / Blade Knight</option><option>Fairy Elf / Muse Elf</option><option>Magic Gladiator</option><option>Dark Lord</option><option>Summoner</option><option>Rage Fighter</option><option>Outra</option></select></label>
           <label>Já participou de outra guilda?<select name="previousGuild"><option value="">Selecione uma opção</option><option>Sim</option><option>Não</option></select></label>
-          <label>Disponibilidade durante a semana<select name="weekdays"><option value="">Selecione</option><option>Todos os dias</option><option>Alguns dias</option><option>Raramente</option></select></label>
           <label>Período em que costuma jogar<select name="periods"><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Madrugada</option><option>Horários variados</option></select></label>
-          <label class="full">Disponibilidade geral<select name="availability"><option value="">Selecione sua disponibilidade</option><option>Durante a semana</option><option>Finais de semana</option><option>Todos os dias</option><option>Horários variados</option></select></label>
+          <fieldset class="days-field full">
+            <legend>Dias disponíveis para jogar</legend>
+            <div class="days-options">
+              <label><input type="checkbox" name="availableDays" value="Segunda-feira"> Segunda</label>
+              <label><input type="checkbox" name="availableDays" value="Terça-feira"> Terça</label>
+              <label><input type="checkbox" name="availableDays" value="Quarta-feira"> Quarta</label>
+              <label><input type="checkbox" name="availableDays" value="Quinta-feira"> Quinta</label>
+              <label><input type="checkbox" name="availableDays" value="Sexta-feira"> Sexta</label>
+              <label><input type="checkbox" name="availableDays" value="Sábado"> Sábado</label>
+              <label><input type="checkbox" name="availableDays" value="Domingo"> Domingo</label>
+            </div>
+            <input type="hidden" name="availability" value="">
+          </fieldset>
         </div>
         <p class="privacy-note">Seus dados serão utilizados pela administração exclusivamente para avaliar sua candidatura e entrar em contato sobre o recrutamento.</p>
         <button class="gold-button submit-button" type="submit"><span>✦</span> ENVIAR CANDIDATURA <b>→</b></button>

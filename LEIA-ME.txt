@@ -1,11 +1,30 @@
-IMPERIUM — NOVO VISUAL DO SITE
+IMPERIUM — VERSÃO LEVE
 
-1. Extraia este ZIP.
-2. Envie os arquivos index.html, style.css, script.js e config.js para a raiz do repositório GitHub (substituindo os arquivos antigos).
-3. NÃO apague o arquivo imperium-banner.png que já existe no repositório. O novo visual o utiliza como arte de fundo.
-4. Aguarde o GitHub Pages atualizar.
+ARQUIVOS DO SITE
+1. Substitua na raiz do GitHub: index.html, style.css, script.js e config.js.
+2. Mantenha imperium-banner.png no repositório se desejar; esta versão leve não depende dele.
+3. O endpoint já está configurado em config.js com o endereço enviado pelo administrador.
+4. Aguarde o GitHub Pages atualizar e teste.
 
-O endpoint do Google Apps Script foi mantido no config.js para preservar o envio atual das candidaturas.
-O convite do Discord foi atualizado para: https://discord.gg/ADbmJqp9XZ
+CORREÇÃO IMPORTANTE DO DISCORD
+O ZIP original continha discord-webhook.gs com um texto de exemplo ("COLE_AQUI_A_NOVA_URL_DO_WEBHOOK"), não um webhook funcional.
+O Apps Script principal só envia ao Discord se a propriedade DISCORD_WEBHOOK_URL estiver configurada em:
+Apps Script > Configurações do projeto > Propriedades do script.
 
-Campos mantidos/ampliados no formulário: nickname, phone, discord, experience (Novato/Experiente/Pro), mainClass, previousGuild, weekdays, periods, availability e reason.
+O arquivo imperium-recruitment.gs foi corrigido para:
+- tentar enviar e-mail e Discord de forma independente;
+- registrar o código HTTP retornado pelo Discord em Execuções;
+- aceitar os dias disponíveis enviados pelo formulário;
+- não depender do e-mail para tentar o envio ao Discord.
+
+PARA ATUALIZAR O APPS SCRIPT
+1. Abra o projeto associado ao endpoint /exec.
+2. Substitua o código do arquivo Code.gs pelo conteúdo de imperium-recruitment.gs.
+3. Em Propriedades do script, configure DISCORD_WEBHOOK_URL com o webhook privado do canal correto.
+4. Se quiser e-mail também, configure IMPERIUM_ADMIN_EMAIL.
+5. Salve e vá em Implantar > Gerenciar implantações > Editar > Nova versão > Implantar.
+   Mantenha a mesma implantação para preservar o endereço /exec.
+
+SEGURANÇA
+Nunca coloque a URL do webhook do Discord no GitHub ou em arquivos públicos. Configure-a somente nas Propriedades do script.
+A mensagem do site diz "Solicitação transmitida" porque o modo no-cors não permite ao navegador confirmar a resposta do Apps Script. Confirme o resultado em Execuções e no canal Discord.
